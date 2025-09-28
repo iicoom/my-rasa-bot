@@ -1,0 +1,76 @@
+version: "3.1"
+
+stories:
+
+- story: happy path
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_great
+  - action: utter_happy
+
+- story: sad path 1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_unhappy
+  - action: utter_cheer_up
+  - action: utter_did_that_help
+  - intent: affirm
+  - action: utter_happy
+
+- story: sad path 2
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_unhappy
+  - action: utter_cheer_up
+  - action: utter_did_that_help
+  - intent: deny
+  - action: utter_goodbye
+
+- story: interactive_story_1
+  steps:
+  - intent: affirm
+  - intent: order_food
+  - action: utter_ask_food_type
+  - intent: affirm
+  - intent: inform_food_type
+    entities:
+    - food_type: 蛋炒饭
+
+- story: interactive_story_1
+  steps:
+  - intent: order_food
+  - action: utter_ask_food_type
+  - intent: inform_food_type
+  - intent: inform_food_type
+  - action: utter_greet
+
+- story: interactive_story_2
+  steps:
+  - intent: order_food
+  - action: utter_ask_food_type
+  - intent: inform_food_type
+  - intent: inform_food_type
+    entities:
+    - food_type: 披萨
+  - action: utter_greet
+
+- story: interactive_story_1
+  steps:
+  - intent: order_food
+  - action: utter_ask_food_type
+  - intent: inform_food_type
+    entities:
+    - food_type: 蛋炒饭
+  - action: utter_confirm_order
+
+- story: interactive_story_1
+  steps:
+  - intent: order_food
+  - action: utter_ask_food_type
+  - intent: inform_food_type
+    entities:
+    - food_type: 蛋炒饭
+  - action: utter_confirm_order
